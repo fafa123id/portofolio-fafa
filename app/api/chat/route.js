@@ -11,7 +11,8 @@ const IP_DAILY_LIMIT = Number(env.IP_DAILY_LIMIT || 25);
 const IP_MINUTE_LIMIT = Number(env.IP_MINUTE_LIMIT || 6);
 const MAX_CHARS = 400;
 const MAX_TURNS = 12;
-const HISTORY = 8;
+const HISTORY = 7;
+const MAX_REPLY = 2400;
 const TIMEOUT_MS = 12_000;
 const HEADERS = { "Cache-Control": "no-store" };
 
@@ -60,34 +61,40 @@ function parse(body) {
   for (const m of msgs) {
     if ((m?.role !== "user" && m?.role !== "assistant") || typeof m.content !== "string") return null;
     const text = m.content.trim();
-    if (!text || text.length > (m.role === "user" ? MAX_CHARS : 1500)) return null;
+    if (!text || text.length > (m.role === "user" ? MAX_CHARS : MAX_REPLY)) return null;
     clean.push({ role: m.role, content: text });
   }
   if (clean.at(-1).role !== "user" || clean.filter((m) => m.role === "user").length > MAX_TURNS) return null;
   return { lang, messages: clean.slice(-HISTORY) };
 }
 
-const tidy = (text) =>
-  text
+// Strips markdown; a reply that ran out of room ends at its last full sentence instead of mid-word.
+function tidy(raw, cut) {
+  let text = raw
     .replace(/\*\*|__|`+/g, "")
     .replace(/^#+\s*/gm, "")
     .replace(/\n{3,}/g, "\n\n")
-    .trim()
-    .slice(0, 1200);
+    .trim();
+  if (!cut && text.length <= MAX_REPLY) return text;
+  text = text.slice(0, MAX_REPLY);
+  const end = Math.max(text.lastIndexOf(". "), text.lastIndexOf(".\n"), text.lastIndexOf("\n"));
+  return (end > MAX_REPLY / 3 ? text.slice(0, end + 1) : text).trim();
+}
 
 async function ask(p, lang, messages) {
   const extra = p.model.startsWith("openai/gpt-oss") ? { reasoning_effort: "low", include_reasoning: false } : {};
   const res = await fetch(p.url, {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${p.key}` },
-    body: JSON.stringify({ model: p.model, messages: [{ role: "system", content: prompts[lang] }, ...messages], max_tokens: 700, temperature: 0.5, ...extra }),
+    body: JSON.stringify({ model: p.model, messages: [{ role: "system", content: prompts[lang] }, ...messages], max_tokens: 1400, temperature: 0.5, ...extra }),
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
   if (!res.ok) throw new Error(`${p.name} ${res.status}`);
   const data = await res.json();
-  const text = data?.choices?.[0]?.message?.content;
+  const choice = data?.choices?.[0];
+  const text = choice?.message?.content;
   if (typeof text !== "string" || !text.trim()) throw new Error(`${p.name} empty`);
-  return tidy(text);
+  return tidy(text, choice.finish_reason === "length");
 }
 
 const reply = (data, status = 200) => Response.json(data, { status, headers: HEADERS });
@@ -102,7 +109,7 @@ export async function POST(req) {
 
   const raw = await req.text();
   let input = null;
-  if (raw.length <= 16_384) {
+  if (raw.length <= 32_768) {
     try {
       input = parse(JSON.parse(raw));
     } catch {}
