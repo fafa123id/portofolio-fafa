@@ -12,9 +12,12 @@ Methodology: implementative (software development) research using the Waterfall 
 - Testing: unit and integration testing with white-box basis path testing (e.g. generateKitir, submitSimpanan, submitPinjaman, submitAngsuran), validation testing with black-box use case testing and Boundary Value Analysis together with the treasurer on all 33 functional requirements, and performance testing with Google Lighthouse (each page tested five times, averaged).
 Results: unit, integration and validation testing all passed (100%, valid); Lighthouse performance scores ranged from 91 to 98.
 
+# CI/CD and DevOps
+He sets up CI/CD pipelines with Jenkins and containerizes applications with Docker. He used Jenkins CI/CD and Docker containerization in both his thesis project and the UBMager API project. During the Minilemon internship he worked with Docker and AWS EC2 deployment.
+
 # Internship (PKL) in depth
 Place: Minilemon Technology, the digital product unit of PT Minilemon Nusantara, a creative company making educational character content for children (animation, games and more). Worked remotely from 15 September 2025 to 23 January 2026 as a Backend Developer intern.
-Project: further development of the backend of Minilemon Media, a web-based news portal and CMS with article writing, editorial approval, categories, user roles and media uploads. Stack of that system: JavaScript with Nuxt.js on the backend, Prisma with MongoDB, deployed with Docker and Nginx on AWS EC2; API testing with Postman. Architecture kept as client-server, modular monolith.
+Project: further development of the backend of Minilemon Media, a web-based news portal and CMS with article writing, editorial approval, categories, user roles and media uploads. Stack of that system: JavaScript with Nuxt.js on the backend, Prisma with MongoDB, containerized with Docker and deployed on AWS EC2 behind Nginx (no Jenkins in this project); API testing with Postman. Architecture kept as client-server, modular monolith.
 Approach: Waterfall with an object-oriented approach. Requirements came from tasks given by the field supervisor plus his own observation: running admin and public features, calling API endpoints with different parameters, reading the backend code and database schema. Result: three actors (User, Author, Admin), nine functional requirements and one non-functional (performance efficiency).
 Four improvements he delivered:
 - Stable article listing in the admin panel: added a normalized title field for sorting, a database index, stable multi-level sorting, validation of pagination and sort parameters, and limiting fetched fields.

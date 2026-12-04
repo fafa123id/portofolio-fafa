@@ -11,6 +11,7 @@ import {
   FaJenkins,
 } from "react-icons/fa";
 import { BiLogoPostgresql } from "react-icons/bi";
+import { SiNuxtdotjs } from "react-icons/si";
 import { GrMysql } from "react-icons/gr";
 import Image from "next/image";
 
@@ -169,6 +170,7 @@ export const content = {
           { name: "PHP", icon: FaPhp },
           { name: "Laravel", icon: FaLaravel },
           { name: "Vue.js", icon: FaVuejs },
+          { name: "Nuxt.js", icon: SiNuxtdotjs },
           { name: "MySQL", icon: GrMysql },
           { name: "PostgreSQL", icon: BiLogoPostgresql },
           { name: "Java", icon: FaJava },
@@ -363,6 +365,7 @@ export const content = {
           { name: "PHP", icon: FaPhp },
           { name: "Laravel", icon: FaLaravel },
           { name: "Vue.js", icon: FaVuejs },
+          { name: "Nuxt.js", icon: SiNuxtdotjs },
           { name: "MySQL", icon: GrMysql },
           { name: "PostgreSQL", icon: BiLogoPostgresql },
           { name: "Java", icon: FaJava },

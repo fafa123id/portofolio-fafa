@@ -362,11 +362,11 @@ export default function App() {
 
         <Cmd id="skills" cmd="npm ls --depth=0" title={c.skills.title}>
           <Sub>{c.skills.hard.title}</Sub>
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3">
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
             {c.skills.hard.list.map((s, i, arr) => (
               <li key={s.name} className="flex items-center gap-2">
                 <span className={MUTED} aria-hidden>{i === arr.length - 1 ? "└─" : "├─"}</span>
-                <s.icon className={`h-4 w-4 shrink-0 ${CYAN}`} aria-hidden />
+                <s.icon className={`h-5 w-5 shrink-0 sm:h-6 sm:w-6 ${CYAN}`} aria-hidden />
                 {s.name}
               </li>
             ))}
