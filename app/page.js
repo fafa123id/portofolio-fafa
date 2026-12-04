@@ -4,7 +4,8 @@ import React, { useState, useEffect, useRef, createContext, useContext } from "r
 import Image from "next/image";
 import { Github, Linkedin, Mail, Download } from "lucide-react";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
-import { content } from "./content";
+import { content, links } from "./content";
+import AskAI from "./AskAI";
 
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-mono" });
 const sans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-sans" });
@@ -16,7 +17,7 @@ const L = {
 const CERT_URL =
   "https://1drv.ms/b/c/5f14395ce2292809/IQDpA6-jog1zRprGBpFDjWClAV_aa9vZPAO2PgB6j-4Ug1w?e=1lbYhy";
 
-const ORDER = ["home", "about", "education", "experience", "certifications", "skills", "contact"];
+const ORDER = ["home", "about", "education", "experience", "certifications", "skills", "ask", "contact"];
 const Ready = createContext(false);
 
 const AMBER = "text-[#FFB547]";
@@ -160,9 +161,10 @@ export default function App() {
   const [lang, setLang] = useState("id");
   const [active, setActive] = useState("home");
   const [clock, setClock] = useState("");
+  const [ai, setAi] = useState(false);
   const c = content[lang];
   const t = L[lang];
-  const navKeys = ORDER;
+  const navKeys = ai ? ORDER : ORDER.filter((k) => k !== "ask");
 
   const cmd1 = "whoami";
   const cmd2 = "cat role.txt";
@@ -181,6 +183,16 @@ export default function App() {
     document.documentElement.lang = lang;
   }, [lang]);
 
+  // The AI section only appears when the chat API has a provider configured.
+  useEffect(() => {
+    const ctl = new AbortController();
+    fetch("/api/chat", { signal: ctl.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => setAi(Boolean(d?.ok)))
+      .catch(() => {});
+    return () => ctl.abort();
+  }, []);
+
   useEffect(() => {
     const tick = () =>
       setClock(new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" }).replace(".", ":") + " WIB");
@@ -198,11 +210,11 @@ export default function App() {
       if (lock.current) return;
       const vh = window.innerHeight;
       if (window.scrollY + vh >= document.documentElement.scrollHeight - 4) {
-        return setActive(navKeys[navKeys.length - 1]);
+        return setActive(ORDER[ORDER.length - 1]);
       }
       const line = vh * 0.35;
-      let cur = navKeys[0];
-      for (const k of navKeys) {
+      let cur = ORDER[0];
+      for (const k of ORDER) {
         const el = document.getElementById(k);
         if (el && el.getBoundingClientRect().top <= line) cur = k;
       }
@@ -225,7 +237,6 @@ export default function App() {
       window.removeEventListener("resize", onScroll);
       clearTimeout(lockTimer.current);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const goTo = (k) => {
@@ -365,13 +376,19 @@ export default function App() {
           </div>
         </Cmd>
 
+        {ai && (
+          <Cmd id="ask" cmd="./ask_ai.sh" title={c.ask.title}>
+            <AskAI lang={lang} t={c.ask} />
+          </Cmd>
+        )}
+
         <Cmd id="contact" cmd="./contact.sh --open" title={c.contact.title}>
           <p className="max-w-[60ch] font-[family-name:var(--font-sans)] text-lg leading-relaxed text-[#D8D4C6]">{c.contact.description}</p>
           <ul className="mt-6 space-y-3">
             {[
               { href: `mailto:${c.contact.email}`, icon: Mail, text: c.contact.email, label: "mail" },
-              { href: "https://linkedin.com/in/ahmad-fauzan-roziqin", icon: Linkedin, text: "ahmad-fauzan-roziqin", label: "linkedin" },
-              { href: "https://github.com/fafa123id", icon: Github, text: "fafa123id", label: "github" },
+              { href: links.linkedin, icon: Linkedin, text: "ahmad-fauzan-roziqin", label: "linkedin" },
+              { href: links.github, icon: Github, text: "fafa123id", label: "github" },
             ].map((l) => (
               <li key={l.label}>
                 <a href={l.href} target={l.label === "mail" ? undefined : "_blank"} rel="noopener noreferrer" className={`group inline-flex flex-wrap items-center gap-x-3 break-all ${focus}`}>

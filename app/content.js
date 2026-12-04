@@ -14,6 +14,11 @@ import { BiLogoPostgresql } from "react-icons/bi";
 import { GrMysql } from "react-icons/gr";
 import Image from "next/image";
 
+export const links = {
+  linkedin: "https://linkedin.com/in/ahmad-fauzan-roziqin",
+  github: "https://github.com/fafa123id",
+};
+
 export const content = {
   id: {
     nav: {
@@ -23,6 +28,7 @@ export const content = {
       education: "Pendidikan",
       certifications: "Sertifikasi",
       skills: "Keahlian",
+      ask: "Tanya AI",
       contact: "Kontak",
     },
 
@@ -181,6 +187,22 @@ export const content = {
       },
     },
 
+    ask: {
+      title: "Tanya AI Tentang Saya",
+      description:
+        "Ingin tahu lebih jauh soal pengalaman, proyek, atau keahlian saya? Tanyakan ke asisten AI ini. Jawabannya disusun dari isi portofolio ini.",
+      hello: "Halo! Silakan tanya apa saja tentang pengalaman dan keahlian Ahmad.",
+      suggestions: ["Apa pengalaman kerja Ahmad?", "Ceritakan proyek skripsinya", "Tech stack apa yang dikuasai?"],
+      placeholder: "ketik pertanyaan…",
+      send: "kirim",
+      clear: "clear",
+      thinking: "sedang berpikir",
+      note: "Dijawab otomatis oleh AI dan bisa keliru. Untuk info pasti, hubungi saya lewat email atau LinkedIn. Mohon tidak mengirim data pribadi.",
+      busy: "Asisten AI sedang sibuk. Coba lagi nanti, atau hubungi saya langsung lewat email.",
+      error: "Pertanyaan gagal terkirim. Coba lagi sebentar lagi.",
+      limit: "Batas pertanyaan untuk sesi ini sudah tercapai. Untuk diskusi lebih lanjut, hubungi saya lewat email atau LinkedIn.",
+    },
+
     contact: {
       title: "Mari Terhubung",
       description:
@@ -199,6 +221,7 @@ export const content = {
       education: "Education",
       certifications: "Certifications",
       skills: "Skills",
+      ask: "Ask AI",
       contact: "Contact",
     },
 
@@ -209,7 +232,7 @@ export const content = {
       title: "Software Engineer | Informatics Engineering Graduate",
       description:
         "Informatics Engineering graduate from Brawijaya University with a 3.86/4.00 GPA. Experienced as a Backend Developer at Minilemon Technology and in developing web-based applications through academic and software engineering projects. Committed to building reliable software solutions that address real-world needs.",
-      button: "Contact Me",
+      button: "Contact Me", 
       cvUrl:
         "https://1drv.ms/b/c/5f14395ce2292809/IQCAYouf3_9_RZKswT6qocUAAXpvCBaMVWY8cdZRHqM2ou8?e=6g1uBi",
     },
@@ -357,12 +380,28 @@ export const content = {
       },
     },
 
+    ask: {
+      title: "Ask AI About Me",
+      description:
+        "Want to know more about my experience, projects, or skills? Ask this AI assistant. Its answers are based on the content of this portfolio.",
+      hello: "Hi! Ask anything about Ahmad's experience and skills.",
+      suggestions: ["What is Ahmad's work experience?", "Tell me about his thesis project", "Which tech stack does he use?"],
+      placeholder: "type a question…",
+      send: "send",
+      clear: "clear",
+      thinking: "thinking",
+      note: "Answered automatically by AI and may be wrong. For accurate details, reach me by email or LinkedIn. Please don't share personal data.",
+      busy: "The AI assistant is busy right now. Try again later, or reach me directly by email.",
+      error: "Your question couldn't be sent. Please try again shortly.",
+      limit: "You've reached the question limit for this session. For further discussion, reach me by email or LinkedIn.",
+    },
+
     contact: {
       title: "Let's Get In Touch",
       description:
         "I'm open to discussions, collaborations, or job opportunities. Feel free to reach out to me.",
       email: "ahmadfauzanroziqin@gmail.com",
-      phone: "+62 823 3476 3809",
+      phone: "+6287805985892",
     },
 
     footer: "Ahmad Fauzan Roziqin",

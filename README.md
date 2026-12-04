@@ -34,3 +34,19 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## AI chat ("Tanya AI")
+
+The "ask" section talks to `app/api/chat/route.js`, which forwards questions to free OpenAI-compatible LLM providers. The system prompt is built from `app/content.js`, so the assistant only knows what the portfolio shows. The section stays hidden until at least one provider key is set.
+
+Set these in Vercel (Project → Settings → Environment Variables), or in `.env.local` for local dev:
+
+| Variable | Notes |
+| --- | --- |
+| `GROQ_API_KEY` | Primary provider. Key from https://console.groq.com/keys |
+| `GROQ_MODEL` | Optional, defaults to `openai/gpt-oss-120b` |
+| `GEMINI_API_KEY`, `GEMINI_MODEL` | Optional fallback, defaults to `gemini-flash-latest` |
+| `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` | Optional fallback, model required (pick a `:free` one) |
+| `CUSTOM_URL`, `CUSTOM_API_KEY`, `CUSTOM_MODEL` | Any other OpenAI-compatible endpoint; add `custom` to `CHAT_PROVIDERS` |
+| `CHAT_PROVIDERS` | Order to try, defaults to `groq,gemini,openrouter` |
+| `DAILY_LIMIT`, `IP_DAILY_LIMIT`, `IP_MINUTE_LIMIT` | Defaults 500, 25, 6. Counted per server instance, reset at midnight WIB |
