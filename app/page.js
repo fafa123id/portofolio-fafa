@@ -11,8 +11,8 @@ const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "700"], 
 const sans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-sans" });
 
 const L = {
-  id: { cv: "unduh_cv", cred: "id_kredensial", reg: "no_registrasi", cert: "buka_sertifikat" },
-  en: { cv: "download_cv", cred: "credential_id", reg: "registration_no", cert: "open_certificate" },
+  id: { cv: "unduh_cv", cred: "id_kredensial", reg: "no_registrasi", cert: "buka_sertifikat", paper: "baca_jurnal" },
+  en: { cv: "download_cv", cred: "credential_id", reg: "registration_no", cert: "open_certificate", paper: "read_paper" },
 };
 const CERT_URL =
   "https://1drv.ms/b/c/5f14395ce2292809/IQDpA6-jog1zRprGBpFDjWClAV_aa9vZPAO2PgB6j-4Ug1w?e=1lbYhy";
@@ -136,7 +136,7 @@ const Sub = ({ children }) => (
   </h3>
 );
 
-function Log({ items }) {
+function Log({ items, linkLabel }) {
   return (
     <ol className="ml-1.5 space-y-8 border-l border-[#232733]">
       {items.map((it) => (
@@ -150,6 +150,11 @@ function Log({ items }) {
           <p className="mt-2 max-w-[68ch] font-[family-name:var(--font-sans)] leading-relaxed text-[#C9C5B8]">
             {it.description}
           </p>
+          {it.link && (
+            <a href={it.link} target="_blank" rel="noopener noreferrer" className={`mt-3 inline-block text-sm ${AMBER} underline underline-offset-4 hover:text-[#FFC873] ${focus}`}>
+              ./{linkLabel}
+            </a>
+          )}
         </li>
       ))}
     </ol>
@@ -321,7 +326,7 @@ export default function App() {
             </div>
             <div>
               <Sub>{c.experience.tabs[1]}</Sub>
-              <Log items={c.experience.projects} />
+              <Log items={c.experience.projects} linkLabel={t.paper} />
             </div>
             <div>
               <Sub>

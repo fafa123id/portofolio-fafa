@@ -81,11 +81,13 @@ export const content = {
       ],
       projects: [
         {
-          title: "Skripsi — Sistem Aplikasi Manajemen Keuangan Koperasi",
+          title:
+            "Skripsi — Pengembangan Sistem Aplikasi Manajemen Keuangan Koperasi Simpan Pinjam (Studi Kasus: Koperasi Guru SMPN 1 Grogol Kabupaten Kediri)",
           role: "Software Engineer",
           year: "2026",
           description:
-            "Mengembangkan sistem aplikasi manajemen keuangan Koperasi Guru SMPN 1 Grogol Kabupaten Kediri untuk meningkatkan efisiensi pencatatan keuangan. Bertanggung jawab atas seluruh proses pengembangan, mulai dari analisis kebutuhan, perancangan sistem, implementasi, integrasi, hingga pengujian aplikasi. Sistem mencakup pengelolaan simpanan, pinjaman, laporan keuangan, dan perhitungan SHU menggunakan metode Waterfall dengan Laravel, Vue.js, dan PostgreSQL.",
+            "Mengembangkan sistem aplikasi manajemen keuangan Koperasi Guru SMPN 1 Grogol Kabupaten Kediri untuk meningkatkan efisiensi pencatatan keuangan. Bertanggung jawab atas seluruh proses pengembangan, mulai dari analisis kebutuhan, perancangan sistem, implementasi, integrasi, hingga pengujian aplikasi. Sistem mencakup pengelolaan simpanan, pinjaman, laporan keuangan, dan perhitungan SHU menggunakan metode Waterfall dengan Laravel, Inertia.js, Vue.js, dan PostgreSQL. Hasil penelitian telah terbit di Jurnal Pengembangan Teknologi Informasi dan Ilmu Komputer (J-PTIIK) Vol. 10 No. 6, 2026.",
+          link: "https://j-ptiik.ub.ac.id/index.php/j-ptiik/article/view/16662",
         },
         {
           title: "Proyek UBMager API",
@@ -274,11 +276,12 @@ export const content = {
       projects: [
         {
           title:
-            "Undergraduate Thesis — Cooperative Financial Management Application",
+            "Undergraduate Thesis — Development of a Savings and Loan Cooperative Financial Management Application (Case Study: Teachers' Cooperative of SMPN 1 Grogol, Kediri Regency)",
           role: "Software Engineer",
           year: "2026",
           description:
-            "Developed a cooperative financial management application for the Teachers' Cooperative of SMPN 1 Grogol, Kediri Regency, to improve financial record-keeping efficiency. Responsible for the entire development process, from requirements analysis and system design to implementation, integration, and application testing. The system covers savings, loans, financial reporting, and profit-sharing (SHU), using the Waterfall methodology with Laravel, Vue.js, and PostgreSQL",
+            "Developed a cooperative financial management application for the Teachers' Cooperative of SMPN 1 Grogol, Kediri Regency, to improve financial record-keeping efficiency. Responsible for the entire development process, from requirements analysis and system design to implementation, integration, and application testing. The system covers savings, loans, financial reporting, and profit-sharing (SHU), using the Waterfall methodology with Laravel, Inertia.js, Vue.js, and PostgreSQL. The research has been published in Jurnal Pengembangan Teknologi Informasi dan Ilmu Komputer (J-PTIIK) Vol. 10 No. 6, 2026.",
+          link: "https://j-ptiik.ub.ac.id/index.php/j-ptiik/article/view/16662",
         },
         {
           title: "UBMager API Project",
