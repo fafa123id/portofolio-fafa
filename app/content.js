@@ -89,6 +89,7 @@ export const content = {
           description:
             "Mengembangkan sistem aplikasi manajemen keuangan Koperasi Guru SMPN 1 Grogol Kabupaten Kediri untuk meningkatkan efisiensi pencatatan keuangan. Bertanggung jawab atas seluruh proses pengembangan, mulai dari analisis kebutuhan, perancangan sistem, implementasi, integrasi, hingga pengujian aplikasi. Sistem mencakup pengelolaan simpanan, pinjaman, laporan keuangan, dan perhitungan SHU menggunakan metode Waterfall dengan Laravel, Inertia.js, Vue.js, dan PostgreSQL. Hasil penelitian telah terbit di Jurnal Pengembangan Teknologi Informasi dan Ilmu Komputer (J-PTIIK) Vol. 10 No. 6, 2026.",
           link: "https://j-ptiik.ub.ac.id/index.php/j-ptiik/article/view/16662",
+          site: "https://dev-digisejahtera.weboss.cloud/",
         },
         {
           title: "Proyek UBMager API",
@@ -96,6 +97,7 @@ export const content = {
           year: "2025",
           description:
             "Mengembangkan prototipe back-end untuk aplikasi e-commerce jastip menggunakan Laravel API dengan database MySQL. Mengimplementasikan fitur-fitur seperti add to cart, checkout, dan integrasi payment gateway Midtrans Snap (sandbox).",
+          site: "https://dev-ubmager.weboss.cloud/",
         },
         {
           title: "Proyek Jokominto Game",
@@ -103,6 +105,7 @@ export const content = {
           year: "2025",
           description:
             "Mengembangkan antarmuka dan logika permainan untuk game virtual pet 'Jokominto'. Mengimplementasikan fitur-fitur seperti makan, tidur, mandi, dan bermain menggunakan HTML, CSS, dan JavaScript native dengan library XState.",
+          site: "https://jokominto-game.weboss.cloud/",
         },
         {
           title: "Proyek Tokoman",
@@ -110,6 +113,7 @@ export const content = {
           year: "2024",
           description:
             "Merancang, mengembangkan, dan memelihara fungsionalitas front-end dan back-end. Membangun aplikasi MVC Laravel yang dilengkapi antarmuka ramah pengguna yang dibuat dengan Tailwind CSS. Berkontribusi dalam proses review kode, pengujian, dan penyebaran.",
+          site: "https://tokoman.weboss.cloud/",
         },
         {
           title: "Proyek LibHub",
@@ -117,6 +121,7 @@ export const content = {
           year: "2023",
           description:
             "Merancang dan mengembangkan antarmuka pengguna (UI) yang intuitif dan responsif. Mengimplementasikan desain fungsional menggunakan HTML, CSS, dan JavaScript, serta bekerja sama dengan tim untuk integrasi dan pengujian.",
+          site: "https://arvardy184.github.io/LibHub/",
         },
       ],
 
@@ -284,6 +289,7 @@ export const content = {
           description:
             "Developed a cooperative financial management application for the Teachers' Cooperative of SMPN 1 Grogol, Kediri Regency, to improve financial record-keeping efficiency. Responsible for the entire development process, from requirements analysis and system design to implementation, integration, and application testing. The system covers savings, loans, financial reporting, and profit-sharing (SHU), using the Waterfall methodology with Laravel, Inertia.js, Vue.js, and PostgreSQL. The research has been published in Jurnal Pengembangan Teknologi Informasi dan Ilmu Komputer (J-PTIIK) Vol. 10 No. 6, 2026.",
           link: "https://j-ptiik.ub.ac.id/index.php/j-ptiik/article/view/16662",
+          site: "https://dev-digisejahtera.weboss.cloud/",
         },
         {
           title: "UBMager API Project",
@@ -291,6 +297,7 @@ export const content = {
           year: "2025",
           description:
             "Developed a back-end prototype for a 'jastip' e-commerce application using Laravel API with a MySQL database. Implemented features like add to cart, checkout, and Midtrans Snap payment gateway integration (sandbox).",
+          site: "https://dev-ubmager.weboss.cloud/",
         },
         {
           title: "Jokominto Game Project",
@@ -298,6 +305,7 @@ export const content = {
           year: "2025",
           description:
             "Developed the interface and game logic for the 'Jokominto' virtual pet game. Implemented features such as eat, sleep, bath, and play using native HTML, CSS, and JavaScript with the XState library for state management.",
+          site: "https://jokominto-game.weboss.cloud/",
         },
         {
           title: "Tokoman Project",
@@ -305,6 +313,7 @@ export const content = {
           year: "2024",
           description:
             "Designed, developed, and maintained both front-end and back-end functionalities. Built a Laravel MVC application with a user-friendly interface created with Tailwind CSS. Contributed to code reviews, testing, and deployment processes.",
+          site: "https://tokoman.weboss.cloud/",
         },
         {
           title: "LibHub Project",
@@ -312,6 +321,7 @@ export const content = {
           year: "2023",
           description:
             "Designed and developed an intuitive and responsive user interface (UI). Implemented functional designs using HTML, CSS, and JavaScript, and collaborated with the team for integration and testing.",
+          site: "https://arvardy184.github.io/LibHub/",
         },
       ],
 

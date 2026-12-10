@@ -19,7 +19,7 @@ What you may talk about:
 
 function profile(lang) {
   const c = content[lang];
-  const entry = (it) => `- ${it.title} (${it.role}, ${it.year}): ${it.description}${it.link ? ` Link: ${it.link}` : ""}`;
+  const entry = (it) => `- ${it.title} (${it.role}, ${it.year}): ${it.description}${it.site ? ` Website: ${it.site}` : ""}${it.link ? ` Link: ${it.link}` : ""}`;
   return [
     `# Summary`,
     `${c.hero.name}. ${c.hero.title}.`,
